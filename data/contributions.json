@@ -1,7 +1,7 @@
 {
   "login": "iUjjwalRaj",
   "source": "https://github.com/users/iUjjwalRaj/contributions",
-  "fetchedAt": "2026-11-30T17:17:50.085Z",
+  "fetchedAt": "2026-12-02T00:09:53.979Z",
   "days": [
     {
       "date": "2025-11-30",
@@ -1832,10 +1832,20 @@
       "date": "2026-11-30",
       "count": 0,
       "level": 0
+    },
+    {
+      "date": "2026-12-01",
+      "count": 13,
+      "level": 2
+    },
+    {
+      "date": "2026-12-02",
+      "count": 0,
+      "level": 0
     }
   ],
   "stats": {
-    "total": 380,
+    "total": 388,
     "activeDays": 61,
     "longestStreak": 15,
     "busiestDay": {
@@ -1844,5 +1854,5 @@
       "level": 4
     }
   },
-  "generatedAt": "2026-11-30T17:17:50.515Z"
+  "generatedAt": "2026-12-02T00:09:54.080Z"
 }
