@@ -1,0 +1,26 @@
+{
+  "name": "nyktauri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node scripts/local.mjs",
+    "start": "node scripts/local.mjs",
+    "build": "bash scripts/build.sh",
+    "test": "node --test test/*.test.mjs",
+    "validate": "node scripts/validate-artifact.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.562.0",
+    "papaparse": "5.5.3",
+    "@fontsource-variable/inter": "5.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}

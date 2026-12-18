@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS workspaces (
+  owner TEXT NOT NULL, id TEXT NOT NULL, label TEXT NOT NULL, rev INTEGER NOT NULL,
+  body TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (owner, id)
+);
