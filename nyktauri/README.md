@@ -73,7 +73,7 @@ wrangler deploy
 
 ## Validation and limits
 
-Eight integration and unit tests cover workspace isolation, planning, alert transitions, invalid batches, duplicate imports, stale writes, schema evolution, typed validation, record actions and workspace limits. A browser walkthrough covers draft approval, import, restocking, a date field, ordering, refresh and export. The screenshots show the local build using synthetic data.
+Nine integration and unit tests cover workspace isolation, planning, alert transitions, invalid batches, duplicate imports, stale writes, schema evolution, typed validation, CSV round trips, record actions and workspace limits. A browser walkthrough covers draft approval, import, restocking, a date field, ordering, refresh and export. The screenshots show the local build using synthetic data.
 
 This academic demo substitutes a browser capability for email accounts, D1 for Supabase and a trained classifier for a hosted generative model. It is unsuitable for sensitive or production data. A determined visitor could create additional browser keys. Before a pilot add authenticated accounts, access recovery, server-side rate limiting, normalized records, backups, staff permissions and retention controls. Benchmark the classifier with independent workshop descriptions and test willingness to pay.
 

@@ -311,3 +311,11 @@ export function apply(w, p) {
   w.rev++;
   return w;
 }
+
+// Older rows can be shorter than the active field list after an additive change.
+export function exportMatrix(module) {
+  return [
+    module.fields.map((f) => f.label),
+    ...module.rows.map((r) => module.fields.map((_, i) => r.values[i] ?? "")),
+  ];
+}

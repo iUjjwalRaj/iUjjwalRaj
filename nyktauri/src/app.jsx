@@ -12,7 +12,6 @@ import {
   Users,
   Boxes,
   Plus,
-  SlidersHorizontal,
   ChevronDown,
   ChevronRight,
   ChevronLeft,
@@ -31,24 +30,26 @@ import {
   ClipboardList,
   Wallet,
   UserRound,
-  Ellipsis,
   PenLine,
   CheckCheck,
   Info,
   Inbox,
-  PanelLeft,
   Database,
   ShieldCheck,
-  FileClock,
   CirclePlus,
-  Workflow,
   Box,
-  ChartColumn,
   BookOpen,
 } from "lucide-react";
 import Papa from "papaparse";
 import { moduleOf, types, field } from "./planner.js";
-import { samples, validateRow, alerts, below, uid } from "./core.js";
+import {
+  samples,
+  validateRow,
+  alerts,
+  below,
+  uid,
+  exportMatrix,
+} from "./core.js";
 const fmt = (n) =>
   Number(n).toLocaleString("en-IN", { maximumFractionDigits: 4 });
 const day = (d) =>
@@ -846,14 +847,7 @@ function Records({ w, m, edit, show }) {
             <Upload />
             Import CSV
           </button>
-          <button
-            onClick={() =>
-              saveCSV(m.label, [
-                m.fields.map((f) => f.label),
-                ...m.rows.map((r) => r.values),
-              ])
-            }
-          >
+          <button onClick={() => saveCSV(m.label, exportMatrix(m))}>
             <Download />
             Export
           </button>

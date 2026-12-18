@@ -134,3 +134,21 @@ test("Creation limit and workspace removal are owner scoped", async () => {
   await send({ op: "remove", id: a.w.id, rev: 1, confirm: "Test" });
   assert.equal((await load()).list.length, 2);
 });
+
+import { exportMatrix } from "../src/core.js";
+import Papa from "papaparse";
+test("CSV re-import preserves column count after schema additions", () => {
+  const table = example().modules[0];
+  table.fields.push({ label: "Delivery date", type: "date", required: false });
+  table.rows[0].values.push("2026-12-28");
+  table.rows[1].values[0] = "=1+1";
+  const csv = Papa.unparse(exportMatrix(table), {
+    escapeFormulae: true,
+    quotes: true,
+  });
+  const [header, ...rows] = Papa.parse(csv).data;
+  assert.ok(rows.every((r) => r.length === header.length));
+  assert.equal(rows[1][0], "'=1+1");
+  assert.equal(validateRow(table, rows[1]).at(-1), null);
+  assert.equal(validateRow(table, rows[0]).at(-1), "2026-12-28");
+});
